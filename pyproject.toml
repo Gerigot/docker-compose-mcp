@@ -1,0 +1,19 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mcpdocker"
+version = "0.1.0"
+description = "MCP server for managing and updating local Docker Compose stacks over stdio/SSH"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=2.0.0,<3",
+]
+
+[project.scripts]
+mcpdocker = "mcpdocker.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcpdocker"]
